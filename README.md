@@ -19,7 +19,7 @@ https://www.mysupportdetails.com/#site=https://www.example.com&field=device-deta
 - `site` is your website
 - `field` is the id of your text field
 
-The customer presses "Send to www.example.com", the details appear in your field and the tab closes.
+The customer presses **`Send to www.example.com`**, the details appear in your field and the tab closes.
 
 **[Copy the code](https://github.com/supportdetails/send-device-details/blob/main/contact-form.html)** · **[Try it](https://supportdetails.github.io/send-device-details/contact-form.html)**
 
@@ -34,7 +34,7 @@ https://www.mysupportdetails.com/#form=https://help.example.com/new&field=tf_123
 - `form` is the address of your form
 - `field` is the field name in the link: `tf_123456` in Zendesk, `entry.123456` in Google Forms
 
-The customer presses "Send to help.example.com" and your form opens with the details already filled in.
+The customer presses **`Send to help.example.com`** and your form opens with the details already filled in.
 
 **[Create your link](https://supportdetails.github.io/send-device-details/)** · **[Try it](https://supportdetails.github.io/send-device-details/)** · **[See the example form](https://github.com/supportdetails/send-device-details/blob/main/prefilled-form.html)**
 
@@ -46,7 +46,7 @@ No code: give your customers this link.
 https://www.mysupportdetails.com/#to=support@example.com
 ```
 
-The customer presses "Send to support@example.com" and their email app opens with the message ready.
+The customer presses **`Send to support@example.com`** and their email app opens with the message ready.
 
 **[Create your link](https://supportdetails.github.io/send-device-details/)** · **[Try it](https://www.mysupportdetails.com/#to=support@example.com)**
 
