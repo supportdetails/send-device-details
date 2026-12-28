@@ -21,7 +21,7 @@ https://www.mysupportdetails.com/#site=https://www.example.com&field=device-deta
 
 The customer presses **`Send to www.example.com`**, the details appear in your field and the tab closes.
 
-**[Copy the code](https://github.com/supportdetails/send-device-details/blob/main/contact-form.html)** · **[Try it](https://supportdetails.github.io/send-device-details/contact-form.html)**
+**[Copy the code](https://github.com/supportdetails/send-device-details/blob/main/contact-form.html)** · **[Try it](https://supportdetails.github.io/send-device-details/contact-form.html)** · **[Get update notices](https://github.com/supportdetails/send-device-details/discussions/1)**
 
 ### 2. You use Zendesk, Google Forms or another form that accepts prefilled links
 
@@ -79,9 +79,11 @@ This repository is also where companies help decide what comes next. Missing a d
 
 We read everything, but we cannot promise that every idea will be built. Everything here is public: do not write personal data or details of your customers. We do not provide technical support to your customers.
 
-## Do you use the button?
+## Get told when something changes
 
-The only thing we ask, if you like, is [a comment with the name and website of your company](https://github.com/supportdetails/send-device-details/discussions/1). It helps us understand who uses it, and if the code changes we will tell you there. The button works even if you do not write.
+**If we update the code or the links, we announce it in [this discussion](https://github.com/supportdetails/send-device-details/discussions/1).** Leave a comment there with the name and website of your company and GitHub will notify you, so your button keeps working.
+
+It is the only thing we ask, and it is optional: the button works even if you do not write.
 
 ## Licence
 
