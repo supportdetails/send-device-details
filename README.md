@@ -79,6 +79,10 @@ This repository is also where companies help decide what comes next. Missing a d
 
 We read everything, but we cannot promise that every idea will be built. Everything here is public: do not write personal data or details of your customers. We do not provide technical support to your customers.
 
+## Do you use the button?
+
+The only thing we ask, if you like, is [a comment with the name and website of your company](https://github.com/supportdetails/send-device-details/discussions/1). It helps us understand who uses it, and if the code changes we will tell you there. The button works even if you do not write.
+
 ## Licence
 
 The code in this repository is [CC0](https://creativecommons.org/publicdomain/zero/1.0/): use it, change it, no credit needed.
