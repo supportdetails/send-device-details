@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send device details to your support form: get your code</title>
+<meta name="description" content="Write your form or email address and copy the code or link that sends your customer's browser, system, screen and IP to your support form.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Get your customer's device details in your support form</h1>
+<p>Choose what you have, fill in your data and copy the result.</p>
+
+<label for="kind">What do you have?</label>
+<select id="kind">
+  <option value="site">A form on my own website</option>
+  <option value="form">A form that accepts prefilled links (Zendesk, Google Forms)</option>
+  <option value="to">Only an email address</option>
+</select>
+
+<div id="row-address">
+  <label for="address" id="address-label"></label>
+  <input id="address" autocomplete="off" spellcheck="false">
+</div>
+<div id="row-field">
+  <label for="field" id="field-label"></label>
+  <input id="field" autocomplete="off" spellcheck="false">
+</div>
+
+<label for="result" id="result-label"></label>
+<textarea id="result" rows="4" readonly></textarea>
+<p id="problem-text" role="status"></p>
+<button type="button" id="copy">Copy</button>
+<a id="try" target="_blank">Try it</a>
+
+<h2>See it working first</h2>
+<ul>
+  <li><a href="contact-form.html">Example: a button in a contact form</a></li>
+  <li><a id="form-link" href="prefilled-form.html">Example: a form filled from the link</a></li>
+  <li><a href="https://www.mysupportdetails.com/#to=support@example.com">Example: an email ready to send</a></li>
+</ul>
+<p><a href="https://github.com/supportdetails/send-device-details">Instructions and source code</a></p>
+
+<script>
+(function () {
+  var MSD = 'https://www.mysupportdetails.com/';
+  var $ = function (id) { return document.getElementById(id); };
+  var texts = {
+    site: { address: '', field: 'Id of your text field', result: 'Paste this code into your form', start: ['', 'device-details'] },
+    form: { address: 'Address of your form', field: 'Field name in the link, for example tf_123456 or entry.123456', result: 'Give this link to your customers',
+            start: ['https://help.example.com/new', 'tf_123456'] },
+    to: { address: 'Your email address', field: '', result: 'Give this link to your customers', start: ['support@example.com', ''] }
+  };
+  var snippet = '';
+
+  function update() {
+    var kind = $('kind').value, address = $('address').value.trim(), field = $('field').value.trim();
+    var out = '', problem = '';
+    if (kind !== 'to' && !/^[A-Za-z0-9_.\[\]-]{1,64}$/.test(field)) {
+      problem = 'The field can contain only letters, numbers and _ . - [ ]';
+    } else if (kind === 'site') {
+      out = snippet.split('device-details"').join(field + '"').split("'device-details'").join("'" + field + "'");
+      out = out.split('id="get-' + field + '"').join('id="get-device-details"');
+    } else if (kind === 'form') {
+      if (/^https:\/\/[^\s/]+\.[^\s/]+/.test(address)) {
+        out = MSD + '#form=' + encodeURIComponent(address) + '&field=' + encodeURIComponent(field);
+      } else { problem = 'The address must start with https://'; }
+    } else if (/^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(address)) {
+      out = MSD + '#to=' + encodeURIComponent(address).replace('%40', '@');
+    } else { problem = 'Write one email address, for example support@example.com'; }
+    $('result').value = out;
+    $('problem-text').textContent = problem;
+    $('copy').disabled = !out;
+    $('try').hidden = !out;
+    $('try').href = kind === 'site' ? 'contact-form.html' : out;
+  }
+  function choose() {
+    var kind = $('kind').value, t = texts[kind];
+    $('address-label').textContent = t.address;
+    $('field-label').textContent = t.field;
+    $('result-label').textContent = t.result;
+    $('row-address').hidden = !t.address;
+    $('row-field').hidden = !t.field;
+    $('address').value = t.start[0];
+    $('field').value = t.start[1];
+    $('result').rows = kind === 'site' ? 16 : 3;
+    update();
+  }
+  $('kind').addEventListener('change', choose);
+  $('address').addEventListener('input', update);
+  $('field').addEventListener('input', update);
+  $('copy').addEventListener('click', function () {
+    $('result').select();
+    var done = function () {
+      $('copy').textContent = 'Copied';
+      setTimeout(function () { $('copy').textContent = 'Copy'; }, 1800);
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText($('result').value).then(done); }
+    else if (document.execCommand('copy')) { done(); }
+  });
+  $('form-link').href = MSD + '#form=' + encodeURIComponent(new URL('prefilled-form.html', location.href).href) + '&field=details';
+
+  // the code comes from the working example, so the two are always the same
+  fetch('contact-form.html').then(function (r) { return r.text(); }).then(function (html) {
+    snippet = html.split('<!-- Copy from here -->')[1].split('<!-- to here -->')[0].trim();
+    update();
+  });
+  choose();
+})();
+</script>
+</body>
+</html>
