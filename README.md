@@ -95,4 +95,4 @@ Who is behind it: [Michel-IT](https://github.com/Michel-IT)
 
 ## Licence
 
-The code in this repository is [CC0](https://creativecommons.org/publicdomain/zero/1.0/): use it, change it, no credit needed.
+[MIT](https://github.com/supportdetails/send-device-details/blob/main/LICENSE), copyright (c) 2026 [Michel-IT](https://github.com/Michel-IT). Use it and change it freely, also in commercial websites. The only condition is to keep the comment with the author's name in the code. The visible line "Device details by My Support Details" is optional.
