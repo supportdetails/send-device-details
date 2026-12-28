@@ -85,6 +85,14 @@ We read everything, but we cannot promise that every idea will be built. Everyth
 
 It is the only thing we ask, and it is optional: the button works even if you do not write.
 
+## Why is it free?
+
+I have worked in IT for more than 30 years, always close to companies. I know how much time is lost asking "which browser do you use?". This is my free contribution, and also a way to let people know my work.
+
+No ads, no paid version, no data for sale: the details go from your customer to you, without passing through us.
+
+Who is behind it: [Michel-IT](https://github.com/Michel-IT)
+
 ## Licence
 
 The code in this repository is [CC0](https://creativecommons.org/publicdomain/zero/1.0/): use it, change it, no credit needed.
