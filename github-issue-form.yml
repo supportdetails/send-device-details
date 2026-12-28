@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a problem and include your support details
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: support-details
+    attributes:
+      label: Support details
+      description: |
+        Open https://www.mysupportdetails.com/ on the device with the problem, press Copy and paste the result here.
+        **Before you submit, delete the lines "Internet Protocol", "My ISP Name" and "Digital Fingerprint": this issue may be public.**
+      placeholder: |
+        Browser:
+        Operating system:
+        Screen resolution:
+    validations:
+      required: true
