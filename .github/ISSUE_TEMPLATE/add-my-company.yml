@@ -1,0 +1,34 @@
+name: Add my company
+description: Ask to be listed among the companies that use My Support Details
+title: "Add: "
+body:
+  - type: markdown
+    attributes:
+      value: This request is public. Do not write personal data, passwords or details of your customers.
+  - type: input
+    id: name
+    attributes:
+      label: Company name
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      placeholder: https://www.example.com
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page where we can see the button or link
+      placeholder: https://www.example.com/support
+    validations:
+      required: true
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Permission
+      options:
+        - label: I can speak for this company and I agree to show its name and website in the public list
+          required: true
