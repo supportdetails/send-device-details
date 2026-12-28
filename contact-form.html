@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example: contact form with a device details button</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Example contact form</h1>
+<p>Nothing is submitted: this page only shows how the button works.</p>
+
+<label for="problem">What is the problem?</label>
+<textarea id="problem" rows="3"></textarea>
+
+<!-- Copy from here -->
+<label for="device-details">Device details</label>
+<textarea id="device-details" rows="12"></textarea>
+<button type="button" id="get-device-details">Add my device details</button>
+<!-- Optional: remove this line if you prefer -->
+<small>Device details by <a href="https://www.mysupportdetails.com/" rel="nofollow noopener" target="_blank">My Support Details</a></small>
+
+<script>
+(function () {
+  var MSD = 'https://www.mysupportdetails.com';
+  var field = 'device-details'; // the id of your text field
+
+  document.getElementById('get-device-details').addEventListener('click', function () {
+    window.open(MSD + '/#site=' + encodeURIComponent(location.origin) + '&field=' + field);
+  });
+
+  window.addEventListener('message', function (event) {
+    if (event.origin !== MSD) return; // accept only My Support Details
+    var data = event.data;
+    if (!data || data.type !== 'mysupportdetails' || data.field !== field) return;
+    document.getElementById(field).value = String(data.text);
+    event.source.postMessage('mysupportdetails:ok', MSD); // closes the tab
+  });
+})();
+</script>
+<!-- to here -->
+</body>
+</html>
