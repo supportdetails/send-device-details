@@ -2,7 +2,7 @@
 
 Your customer presses a button, and their browser, operating system, screen and IP address appear in your support form. No more emails asking "which browser do you use?".
 
-Free, in 46 languages, no account, nothing to install. The page your customer sees is [My Support Details](https://www.mysupportdetails.com/).
+**Anyone can use it, right away.** No sign-up, no permission to ask, no need to contact us: copy the code or the link and it works. It is free and in 46 languages. The page your customer sees is [My Support Details](https://www.mysupportdetails.com/).
 
 ### **[Get your code or link, ready to copy](https://supportdetails.github.io/send-device-details/)**
 
@@ -78,12 +78,6 @@ This repository is also where companies help decide what comes next. Missing a d
 - **[Report a problem](https://github.com/supportdetails/send-device-details/issues/new)** with the button or the links.
 
 We read everything, but we cannot promise that every idea will be built. Everything here is public: do not write personal data or details of your customers. We do not provide technical support to your customers.
-
-## Who uses My Support Details
-
-Do you use one of the three ways? [Ask to be listed here](https://github.com/supportdetails/send-device-details/issues/new?template=add-my-company.yml): we check that the button or link works and add your name and website. It is free and optional.
-
-No companies listed yet: yours can be the first.
 
 ## Licence
 
