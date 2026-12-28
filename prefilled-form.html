@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example: form filled from the link</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Example form filled from the link</h1>
+<p>This page reads the <code>details</code> value from its address, the way help desk forms with prefilled links do.</p>
+<label for="details">Device details</label>
+<textarea id="details" rows="14"></textarea>
+<script>
+document.getElementById('details').value = new URLSearchParams(location.search).get('details') || '';
+</script>
+</body>
+</html>
